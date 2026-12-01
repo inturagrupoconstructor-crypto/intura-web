@@ -233,8 +233,17 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
   .nav{top:64px}
   .bar{height:64px;gap:12px}
   .brand img{width:90px}
-  .hero{min-height:min(100svh,760px);padding-top:64px}
-  .hero-main{padding-block:56px 40px}
+  .hero{min-height:0;padding-top:0}
+  .hero-img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;object-position:58% 50%;opacity:.9;transform:none;animation:none;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+  .hero::after{background:linear-gradient(180deg,rgba(11,11,12,.7) 0,rgba(11,11,12,0) 110px);bottom:auto;height:140px}
+  .hero-top{margin-top:-28px}
+  .tools .eyebrow{display:none}
+  .topbar.solid{background:#0B0B0C}
+  .tools{justify-content:flex-end}
+  .hero-main{padding-block:20px 40px}
+  .hero h1{font-size:clamp(38px,11vw,46px)}
+  .dest{margin-top:22px;font-size:14.5px}
+  .hero-acts{margin-top:28px}
   .hero-top{padding-block:20px 0;flex-direction:column;gap:4px}
   .sec{padding-block:60px}
   .sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
@@ -487,9 +496,10 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
   const secs = links.map(a => document.querySelector(a.getAttribute('href')));
   const spy = () => { const y = innerHeight * .35; let cur = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) cur = i; }); links.forEach((a, i) => a.classList.toggle('on', i === cur)); };
   const tb = document.querySelector('.topbar'), hero = $('#inicio');
-  const head = () => tb.classList.toggle('solid', hero.getBoundingClientRect().bottom <= tb.offsetHeight + 1 || nav.classList.contains('open'));
+  const mq = matchMedia('(max-width: 860px)');
+  const head = () => tb.classList.toggle('solid', (mq.matches ? scrollY > 8 : hero.getBoundingClientRect().bottom <= tb.offsetHeight + 1) || nav.classList.contains('open'));
   addEventListener('scroll', () => { spy(); head(); }, {passive: true}); spy(); head();
-  mb.addEventListener('click', head);
+  mb.addEventListener('click', head); addEventListener('resize', head);
 })();
 </script>
 </body>
