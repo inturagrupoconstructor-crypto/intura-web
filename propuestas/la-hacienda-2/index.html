@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reclamaciones La Hacienda II · Intura</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Intura Grupo Constructor">
+<meta property="og:title" content="Cuadro de reclamaciones · Conjunto La Hacienda II">
+<meta property="og:description" content="Sismo del 10 de agosto de 2026 · soportes por casa · Intura Grupo Constructor">
+<meta property="og:url" content="https://inturagrupoconstructor.com/propuestas/la-hacienda-2/">
+<meta property="og:image" content="https://inturagrupoconstructor.com/propuestas/la-hacienda-2/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico, sobrio, de ingeniería — el mismo registro del presupuesto Intura.
+   IDEA: el rótulo de plano beige de la plantilla 3C convertido en página.
+   PICTURE: el cuadro mismo, con sus soportes descargables casa por casa.
+   COLOUR and TYPE: tinta #111214, beige #8A7A63, banda #F2EEE7, ámbar solo para "sin carpeta"; Carlito (Calibri).
+   LAYOUT: rótulo enmarcado, cuatro cifras, filtros, cuadro, resumen y notas. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121315);--ink:light-dark(#111214,#ecebe8);--gray:light-dark(#6e7075,#a3a5aa);
+--beige:light-dark(#8a7a63,#c2b39a);--bar:light-dark(#a39885,#8a7f6c);--band:light-dark(#f2eee7,#22201c);
+--line:light-dark(#dadbde,#2e3034);--card:light-dark(#f4f5f7,#1b1c1f);--blue:light-dark(#0b3fd1,#8fb0ff);
+--hl:light-dark(#fce9c2,#3a2a0c);--hlink:light-dark(#8a4b00,#f2c171);--hlbar:#d98e04;--red:light-dark(#b00020,#ff8a96);
+--ok:light-dark(#1e7b34,#7fd393);--frame:light-dark(#111214,#5a5c61)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Carlito,Calibri,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1480px;margin:0 auto;padding:clamp(16px,3vw,40px) max(3vw,14px)}
+.rot{display:grid;grid-template-columns:minmax(0,1fr) 260px;border:2px solid var(--frame)}
+.rot .l{padding:14px 18px 0}
+.k{font-size:13px;font-weight:700;color:var(--beige);letter-spacing:.02em}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:4px 0 12px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.meta b{font-size:12px;color:var(--gray);margin-right:6px}
+.rot .r{border-left:1px solid var(--frame);display:grid;place-items:center;padding:14px}
+.rot .r img{width:190px;height:auto}
+.lw{display:block}.lb{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lw{display:none}:root:not([data-theme=light]) .lb{display:block}}
+:root[data-theme=dark] .lw{display:none}:root[data-theme=dark] .lb{display:block}
+.barline{height:5px;background:var(--bar);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:22px 0 18px}
+.kpi{background:var(--card);padding:12px 16px 14px}
+.kpi span{display:block;font-size:12px;font-weight:700;color:var(--gray)}
+.kpi strong{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi small{font-size:13px;color:var(--gray)}
+.kpi.hl{background:var(--hl);box-shadow:inset 4px 0 var(--hlbar)}.kpi.hl strong,.kpi.hl span{color:var(--hlink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.dl,.gen{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.am[aria-pressed=true]{background:var(--hlbar);border-color:var(--hlbar);color:#111214}
+input[type=search]{font:inherit;font-size:16px;min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(320px,100%)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--beige);outline-offset:2px}
+.gens{display:flex;flex-wrap:wrap;gap:8px}
+.gen{display:inline-flex;gap:8px;align-items:center;font-weight:700}
+.gen em{font-style:normal;font-weight:400;color:var(--gray);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed}
+.pp{overflow-wrap:anywhere}.ct{margin-top:3px;font-size:13px;color:var(--gray);display:flex;flex-direction:column}
+
+th{font-size:12px;font-weight:700;color:var(--gray);text-align:left;padding:8px 8px;border-bottom:2px solid var(--frame);vertical-align:bottom;line-height:1.25}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th.num{white-space:normal}td.obs,th:last-child{padding-left:20px}
+.ad{color:var(--blue)}.neg{color:var(--red)}.mute{color:var(--gray)}
+tr.cap td{background:var(--band);border:0;padding:10px 8px;font-weight:700}
+tr.cap .cn{color:var(--beige);font-size:20px}
+tr.sin td{background:var(--hl);color:var(--hlink);border-bottom-color:light-dark(#f0d49a,#5a4518)}
+tr.sin td:first-child{box-shadow:inset 4px 0 var(--hlbar)}
+tr.sin .tag{font-weight:700}
+tr.tot td{background:var(--ink);color:var(--bg);font-weight:700;border:0;padding:12px 8px}
+.u{font-weight:700}.pr{font-weight:700}.pend{color:var(--red);font-weight:700}
+.sop p{margin:0 0 6px}
+.dl{display:flex;width:100%;align-items:center;gap:8px;margin-top:5px;padding:6px 10px;font-size:14px;text-align:left;border-color:var(--beige)}
+.dl:hover{background:var(--band)}
+.dl i{font-style:normal;font-size:11px;font-weight:700;color:var(--bg);background:var(--beige);padding:1px 5px;flex:none}
+.dl span{flex:1}.dl small{color:var(--gray);white-space:nowrap}
+.dl.busy{opacity:.6;pointer-events:none}
+.obs{font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;margin-top:34px}
+h2{font-size:13px;color:var(--gray);margin:0;padding-bottom:6px;border-bottom:2px solid var(--frame)}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.res div.h{background:var(--hl);color:var(--hlink);font-weight:700}
+.res b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.notes ul{margin:8px 0 0;padding-left:18px;color:var(--gray);font-size:14.5px}.notes li{margin:4px 0}
+.notes li.h{color:var(--hlink);font-weight:700}
+footer{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--beige);font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.scroll{overflow-x:auto}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.rot{grid-template-columns:minmax(0,1fr)}.rot .r{border-left:0;border-top:1px solid var(--frame)}.rot .r img{width:150px}}
+@media(max-width:900px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start;white-space:normal}
+.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-size:12px;font-weight:700;color:var(--gray)}
+.stack td:empty{display:none}.stack tr.cap,.stack tr.tot{padding:10px}.stack tr.cap td,.stack tr.tot td{padding-inline-start:0}.stack tr.cap td::before,.stack tr.tot td::before{display:none}
+.stack tr.sin{box-shadow:inset 4px 0 var(--hlbar);padding-left:10px}.stack tr.sin td:first-child{box-shadow:none}table{table-layout:auto}colgroup{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="rot">
+ <div class="l">
+  <div class="k">CUADRO DE RECLAMACIONES POR UNIDAD · SISMO DEL 10 DE AGOSTO DE 2026</div>
+  <h1>Conjunto Residencial La Hacienda II</h1>
+  <div class="meta"><span><b>CLIENTE</b>Administración Conjunto Residencial La Hacienda II — Diana Patricia Ramírez</span><span><b>DIRECCIÓN</b>Carrera 16 # 60B-59, Av. San Mateo — Pereira</span></div>
+  <div class="meta"><span><b>PÓLIZA</b>Seguros del Estado S.A. · Áreas comunes</span><span><b>FECHA</b>2 de diciembre de 2026</span><span><b>ELABORÓ</b>Ing. Daniel García Tamayo</span></div>
+ </div>
+ <div class="r"><img class="lw" src="logo-negro.png" alt="Intura Grupo Constructor"><img class="lb" src="logo-blanco.png" alt="Intura Grupo Constructor"></div>
+</div>
+<div class="barline"></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<div class="tools">
+ <div class="seg" role="group" aria-label="Filtrar unidades">
+  <button id="f-all" aria-pressed="true">Todas</button>
+  <button id="f-con" aria-pressed="false">Con carpeta</button>
+  <button id="f-sin" class="am" aria-pressed="false">Sin carpeta</button>
+ </div>
+ <input type="search" id="q" placeholder="Buscar casa, propietario u observación" aria-label="Buscar">
+ <div class="gens" id="gens"></div>
+</div>
+
+<div class="scroll">
+<table class="stack" id="tb">
+<colgroup><col style="width:3%"><col style="width:6.5%"><col style="width:14%"><col style="width:21%"><col style="width:9%"><col style="width:8.5%"><col style="width:9%"><col style="width:6.5%"><col style="width:22.5%"></colgroup>
+<thead><tr><th>No.</th><th>Unidad</th><th>Propietario / reclamante · contacto</th><th>Soporte en carpeta</th><th class="num">Vr. reclamado administración</th><th class="num">Vr. según soporte</th><th class="num">Diferencia (soporte − adm.)</th><th class="num">Vr. revisado Intura</th><th>Observaciones</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="grid2">
+ <section class="res" id="res"><h2>RESUMEN</h2></section>
+ <section class="notes"><h2>NOTAS</h2><ul>
+  <li>Valores en pesos colombianos (COP). Fuentes: “Reporte Ppto Hacienda” de la Administración y los documentos de cada carpeta de casa.</li>
+  <li>Vr. reclamado administración: valor del reporte de la Administración. Vr. según soporte: valor que aparece en el documento de la carpeta (en blanco cuando el documento no trae valor).</li>
+  <li class="h">Filas resaltadas en ámbar: viviendas que solo tienen el soporte de la Administración y no tienen carpeta.</li>
+  <li>Las viviendas sin carpeta (4, 6, 7, 9, 27 y 45) solo figuran en el reporte de la Administración; no hay nombre de propietario ni soporte.</li>
+  <li>Las carpetas “Casa 20” y “Casa 20 y 22” corresponden a una sola reclamación del mismo propietario; se registra una vez con los dos documentos.</li>
+  <li>La columna Vr. revisado Intura queda libre para el valor que Intura determine tras la inspección.</li>
+  <li>El botón de cada documento descarga el archivo original de la carpeta de la casa.</li>
+ </ul></section>
+</div>
+
+<footer>Intura Grupo Constructor S.A.S. · Pereira, Risaralda · 310 426 1875 · gerencia@inturagrupoconstructor.com · inturagrupoconstructor.com</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const D={"viv": [{"n": 1, "u": "1", "p": "Elmer Darío Acevedo López", "cc": "18.608.355", "t": "301 249 8717", "m": "—", "sop": "Informe de reclamación fachada y cubierta (19-nov-2026), presupuesto discriminado y 10 fotos", "adm": 22000000, "sv": 31090000, "o": "Cubierta 3.er nivel $14.133.000 + fachada lateral $16.957.000. Cotizante: Gonzalo Castaño (maestro). Plazo 40 días laborales.", "f": [{"p": "soportes/s01.pdf", "n": "Informe_Reclamacion_Elmer_Acevedo_Hacienda_2_Casa_final  pdf.pdf", "l": "Informe de reclamación", "x": "PDF", "s": 4984065}]}, {"n": 2, "u": "2", "p": "Nélida María Taborda Olaya", "cc": "43.281.795", "t": "314 700 2919", "m": "—", "sop": "Carta de reporte de afectaciones + fotos", "adm": 8000000, "sv": null, "o": "La carta no trae presupuesto. Daños en pisos 3 y 4 (muros agrietados y colapsados) por impacto de vigas de casas vecinas; pisos 1 y 2 por confirmar.", "f": [{"p": "soportes/s07.pdf", "n": "Afectaciones_Sismo_10Ago2026_Nelida_Taborda_Casa2.pdf", "l": "Carta de afectaciones y fotos", "x": "PDF", "s": 4741599}]}, {"n": 3, "u": "3", "p": "PENDIENTE (no figura en el informe)", "cc": "9.975.608", "t": "311 623 5659", "m": "—", "sop": "Informe técnico de daños áreas comunes + informe en formato aseguradora (20-nov-2026)", "adm": 48015753, "sv": 15923500, "o": "Materiales según 3 facturas Ferreteritos $3.923.500 + mano de obra $12.000.000. Columnas 3.er nivel, cubierta, fachada y antepecho.", "f": [{"p": "soportes/s11.pdf", "n": "Informe_C3_adaptado_formato_aseguradora-.pdf", "l": "Informe formato aseguradora", "x": "PDF", "s": 608747}, {"p": "soportes/s12.pdf", "n": "Informe_Tecnico_Reclamacion_Areas_Comunes_Casa_C3.pdf", "l": "Informe técnico de daños", "x": "PDF", "s": 833810}]}, {"n": 4, "u": "4", "p": "—", "cc": "—", "t": "—", "m": "—", "sop": "Sin carpeta", "adm": 23665400, "sv": null, "o": "Solo aparece en el reporte de la Administración.", "f": []}, {"n": 5, "u": "5", "p": "Orlando Hurtado Arboleda", "cc": "10.106.235", "t": "312 221 3017", "m": "ouh1962@gmail.com", "sop": "Carta de solicitud con soportes de pago + fotos", "adm": 12000000, "sv": 9804000, "o": "Mano de obra $6.500.000 + factura de materiales $3.304.000. Reparación ya en ejecución. La carta tiene fecha 20-dic-2026 (posible error de fecha).", "f": [{"p": "soportes/s21.pdf", "n": "SOLICITUD POR SISMO aseguradora orlando.pdf", "l": "Carta de solicitud y soportes de pago", "x": "PDF", "s": 778903}]}, {"n": 6, "u": "6", "p": "—", "cc": "—", "t": "—", "m": "—", "sop": "Sin carpeta", "adm": 9000000, "sv": null, "o": "Solo aparece en el reporte de la Administración (mano de obra y material).", "f": []}, {"n": 7, "u": "7", "p": "—", "cc": "—", "t": "—", "m": "—", "sop": "Sin carpeta", "adm": 4000000, "sv": null, "o": "Solo aparece en el reporte de la Administración.", "f": []}, {"n": 8, "u": "8", "p": "Alba Lucía Villa Ramírez", "cc": "42.107.820", "t": "321 768 7091", "m": "—", "sop": "Carta (19-nov-2026) + presupuesto Ing. Carlos H. Castro (1-dic-2026)", "adm": 624000, "sv": 689000, "o": "Revoque de fachada sobre ventana del 3.er piso. Costo directo $530.000 + AIU 30 % $159.000.", "f": [{"p": "soportes/s24.pdf", "n": "carta seguros del estado casa 8 hda 2 NOV 19-26 Y COTIZACION.pdf", "l": "Carta y cotización", "x": "PDF", "s": 576533}, {"p": "soportes/s25.pdf", "n": "presup final dic 01-26.pdf", "l": "Presupuesto Ing. Carlos H. Castro", "x": "PDF", "s": 1811891}]}, {"n": 9, "u": "9", "p": "—", "cc": "—", "t": "—", "m": "—", "sop": "Sin carpeta", "adm": 15644209, "sv": null, "o": "Solo aparece en el reporte de la Administración.", "f": []}, {"n": 10, "u": "10 y 12", "p": "Jeffrey Ramírez Castellanos", "cc": "79.753.489", "t": "316 484 7081", "m": "ramvelcasa@gmail.com", "sop": "Reporte de daños (20-nov-2026) + cotización Sodimac de materiales (26-ago-2026)", "adm": 8798000, "sv": 2298900, "o": "Soporte = solo materiales Sodimac (incluye piso cerámico, guardaescoba y pintura, que pueden ser de área privada). La cotización Sodimac figura a dirección \"casa 2\". Sin mano de obra.", "f": [{"p": "soportes/s02.pdf", "n": "materiales casa 10 y 12.pdf", "l": "Cotización materiales Sodimac", "x": "PDF", "s": 446423}, {"p": "soportes/s03.pdf", "n": "reporte de daños.docx.pdf", "l": "Reporte de daños", "x": "PDF", "s": 4515799}]}, {"n": 11, "u": "11", "p": "Doris Restrepo Giraldo", "cc": "34.059.025", "t": "—", "m": "—", "sop": "Cotización reparación de exteriores (29-nov-2026)", "adm": 8920000, "sv": 6095000, "o": "Grietas 35 ml, revestimiento fachada 12 m², 12 tejas, pintura 35 m². Cantidades preliminares.", "f": [{"p": "soportes/s04.docx", "n": "Cotizacion_reparacion_exteriores_Casa_11_Doris_Restrepo.docx", "l": "Cotización reparación exteriores", "x": "DOCX", "s": 5836701}]}, {"n": 12, "u": "17", "p": "Yubrany Ahsmetd Villegas Carvajal", "cc": "10.020.438", "t": "320 689 3380", "m": "yubrany@gmail.com", "sop": "Carta de solicitud con presupuesto de áreas comunes (20-nov-2026) + fotos", "adm": 50000000, "sv": 24965000, "o": "Concepto DIGER: NO HABITABLE. Techo colapsado (36 m² UPVC), 3 vigas en mampostería, 4 vigas IPE, fachada 3 pisos, puertas y ventanas.", "f": [{"p": "soportes/s05.pdf", "n": "LA HACIENDA 2 CASA 17 YUBRANY VILLEGAS (1).pdf", "l": "Carta con presupuesto", "x": "PDF", "s": 648649}]}, {"n": 13, "u": "17A", "p": "Wilson Leandro Ortiz Pérez", "cc": "10.188.996", "t": "314 609 5760", "m": "—", "sop": "Presupuesto y cantidades de obra + registro fotográfico (Ing. Jeferson L. Agudelo Pineda)", "adm": 90000000, "sv": 58619891, "o": "Costo directo $50.973.818 + AU 15 % $7.646.073. Pérdida total de cubierta y colapso del 3.er nivel. Revisar el ítem de cubierta ($27.013.752) y los ítems interiores.", "f": [{"p": "soportes/s06.pdf", "n": "la hacienda2.entregable.pdf", "l": "Presupuesto, cantidades y fotos", "x": "PDF", "s": 27573143}]}, {"n": 14, "u": "20 y 22", "p": "Jorge Alfonso Barrios Duque", "cc": "19.474.762", "t": "300 662 6161", "m": "jorbarnew@gmail.com", "sop": "Carpetas \"Casa 20\" y \"Casa 20 y 22\": carta de reclamación (22-nov-2026) y presupuesto desglosado (1-dic-2026)", "adm": 20000000, "sv": 20000000, "o": "Es una sola reclamación (las dos carpetas tienen el mismo valor). Cubierta a dos aguas ~50,4 m². El perito de la aseguradora ya visitó.", "f": [{"p": "soportes/s08.pdf", "n": "Carta_Reclamacion_Areas_Comunes_Hacienda_2-v9.pdf", "l": "Carta de reclamación", "x": "PDF", "s": 854863}, {"p": "soportes/s09.pdf", "n": "Cotizacion_Reparacion_Casa_20_Corta.pdf", "l": "Presupuesto desglosado", "x": "PDF", "s": 16276}]}, {"n": 15, "u": "27", "p": "—", "cc": "—", "t": "—", "m": "—", "sop": "Sin carpeta", "adm": 8590200, "sv": null, "o": "Solo aparece en el reporte de la Administración.", "f": []}, {"n": 16, "u": "29", "p": "Hernando Cardona Arango", "cc": "—", "t": "321 714 0506", "m": "—", "sop": "Carta de reclamación (imagen)", "adm": 26000000, "sv": 26000000, "o": "La carta menciona un presupuesto adjunto que no está en la carpeta. Sin C.C. ni correo.", "f": [{"p": "soportes/s10.jpeg", "n": "WhatsApp Image 2026-12-01 at 12.57.17 PM.jpeg", "l": "Carta de reclamación (imagen)", "x": "JPG", "s": 89905}]}, {"n": 17, "u": "31", "p": "Luis Nixón Carvajal Quintero", "cc": "—", "t": "—", "m": "—", "sop": "Carta de solicitud (20-nov-2026) + fotos", "adm": 2000000, "sv": null, "o": "La carta no trae valor ni presupuesto.", "f": [{"p": "soportes/s13.docx", "n": "Carta solicitud pago seguro casa-31-1.docx", "l": "Carta de solicitud", "x": "DOCX", "s": 896141}]}, {"n": 18, "u": "33", "p": "Luis Nixón Carvajal Quintero", "cc": "—", "t": "—", "m": "—", "sop": "Carta de solicitud (20-nov-2026) + fotos", "adm": 8000000, "sv": null, "o": "La carta no trae valor ni presupuesto.", "f": [{"p": "soportes/s14.docx", "n": "Carta solicitud pago seguro casa-33-1.docx", "l": "Carta de solicitud", "x": "DOCX", "s": 3395897}]}, {"n": 19, "u": "35", "p": "Luis Nixón Carvajal Quintero", "cc": "—", "t": "—", "m": "—", "sop": "Carta de solicitud (20-nov-2026) + fotos", "adm": 2000000, "sv": null, "o": "La carta no trae valor ni presupuesto.", "f": [{"p": "soportes/s15.docx", "n": "Carta solicitud pago seguro casa-35-1.docx", "l": "Carta de solicitud", "x": "DOCX", "s": 1970763}]}, {"n": 20, "u": "38 y 39", "p": "Diego Fernando Parra", "cc": "10.004.780", "t": "—", "m": "—", "sop": "Cotización Building Home Constructora S.A.S. (3-sep-2026)", "adm": 7000000, "sv": 7000000, "o": "Fisuras en muros del 1.er piso, separación muro-columna y escalera. Costo directo $5.600.000 + AIU 25 %. Son daños mayormente interiores.", "f": [{"p": "soportes/s16.pdf", "n": "cotizacion Conjunto residencial la hacienda 2 casa 38 y 39.pdf", "l": "Cotización Building Home", "x": "PDF", "s": 86309}]}, {"n": 21, "u": "45", "p": "—", "cc": "—", "t": "—", "m": "—", "sop": "Sin carpeta", "adm": 7000000, "sv": null, "o": "Solo aparece en el reporte de la Administración.", "f": []}, {"n": 22, "u": "46", "p": "Manuela Marín Agudelo", "cc": "—", "t": "—", "m": "—", "sop": "Reporte de afectación con cotización de techo", "adm": 405000, "sv": 405000, "o": "Arreglo techo 2.º y 3.er piso: 6 tejas, sellador, cemento, arena y mano de obra $300.000.", "f": [{"p": "soportes/s17.pdf", "n": "REPORTE DE AFECTACCIÓN VIVIENDA 46 DEL CONJUNTO HACIENDA II-2.pdf", "l": "Reporte de afectación", "x": "PDF", "s": 378741}]}, {"n": 23, "u": "47", "p": "PENDIENTE (no figura en la cotización)", "cc": "—", "t": "—", "m": "—", "sop": "Cotización Construcciones AFT S.A.S. (nov-2026) — carpeta \"Confirmar si corresponde\"", "adm": 10000000, "sv": 11385000, "o": "CONFIRMAR que corresponde a la casa 47: la cotización no nombra la casa ni al propietario. Reparación de grietas 9 ml, resanes y graniplast; subtotal $9.900.000 + AIU 15 %.", "f": [{"p": "soportes/s18.pdf", "n": "presupuesto casa l(1).pdf", "l": "Cotización Construcciones AFT", "x": "PDF", "s": 1387614}]}, {"n": 24, "u": "48A", "p": "Azucena Valencia Castrillón", "cc": "30.314.431", "t": "311 377 5616", "m": "—", "sop": "Carta de solicitud (27-ago-2026) + foto", "adm": 500000, "sv": 500000, "o": "Fisura vertical en fachada.", "f": [{"p": "soportes/s19.pdf", "n": "Solicitud.pdf", "l": "Carta de solicitud", "x": "PDF", "s": 786535}]}, {"n": 25, "u": "48B", "p": "Carlos Arturo Carvajal Quintero", "cc": "10.015.922", "t": "—", "m": "—", "sop": "Carta de solicitud (20-nov-2026) + fotos", "adm": 6000000, "sv": null, "o": "La carta no trae valor ni presupuesto.", "f": [{"p": "soportes/s20.docx", "n": "Carta solicitud pago seguro casa-48B-1.docx", "l": "Carta de solicitud", "x": "DOCX", "s": 647092}]}, {"n": 26, "u": "50", "p": "María Lucía Londoño Palacio", "cc": "43.031.153", "t": "301 425 4679", "m": "—", "sop": "Carta de reclamación (20-nov-2026) + lista de materiales sin precios", "adm": 60000000, "sv": null, "o": "Reparación ya hecha el 11-ago (mortero del muro vecino cayó sobre el techo). La lista de materiales es pequeña (cemento, ladrillo, tejas): revisar contra los $60.000.000 del reporte.", "f": [{"p": "soportes/s22.pdf", "n": "MATERIALES.pdf", "l": "Lista de materiales", "x": "PDF", "s": 61079}, {"p": "soportes/s23.pdf", "n": "RECLAMACION UNIDAD RESIDENCIAL 20 DE NOV.pdf", "l": "Carta de reclamación", "x": "PDF", "s": 511902}]}], "com": [{"n": 27, "u": "Salón y andenes", "p": "Administración del conjunto", "cc": "—", "t": "—", "m": "—", "sop": "Cotización Diseño y Construcción Delta S.A.S. (17-nov-2026)", "adm": 18000000, "sv": 37853400, "o": "Administración: salón social $7.500.000 + andenes y vías $10.500.000. La cotización Delta cubre ambos: subtotal $31.873.863 + AIU e IVA. Cerramiento y portería: $0 en el reporte.", "f": [{"p": "soportes/s27.pdf", "n": "COTIZACIÓN LA HACIENDA 2.pdf", "l": "Cotización Delta S.A.S.", "x": "PDF", "s": 164823}]}], "pdf": 476162562, "admin": {"p": "soportes/s26.pdf", "n": "Reporte Ppto Hacienda 3 DE SEPTIEM 26.pdf", "l": "Reporte Ppto. Hacienda (Administración)", "x": "PDF", "s": 57403}, "xlsx": {"p": "soportes/Reclamaciones_Hacienda2_Intura.xlsx", "n": "Reclamaciones_Hacienda2_Intura.xlsx", "l": "Cuadro de reclamaciones", "x": "XLSX", "s": 59426}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cop=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const mb=b=>b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const all=[...D.viv,...D.com];
+const files=[];
+const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+const isSin=r=>r.sop==='Sin carpeta';
+const sinN=D.viv.filter(isSin).length;
+const totA=sum(all,'adm'),totS=sum(all,'sv');
+const difT=all.filter(r=>r.sv!=null).reduce((s,r)=>s+r.sv-r.adm,0);
+
+document.getElementById('kpis').innerHTML=
+ `<div class="kpi"><span>Total reclamado · Administración</span><strong>${cop(totA)}</strong><small>${all.length} unidades</small></div>`+
+ `<div class="kpi"><span>Total según soportes de carpeta</span><strong>${cop(totS)}</strong><small>${all.filter(r=>r.sv!=null).length} soportes con valor</small></div>`+
+ `<div class="kpi hl"><span>Viviendas sin carpeta</span><strong>${sinN} de ${D.viv.length}</strong><small>Solo soporte de la Administración</small></div>`+
+ `<div class="kpi"><span>Diferencia (soporte − adm.)</span><strong class="${difT<0?'neg':''}">${cop(difT)}</strong><small>Solo unidades con valor en soporte</small></div>`;
+
+const btn=f=>{files.push(f);const i=files.length-1;
+ return `<button class="dl" data-i="${i}" title="Descargar ${esc(f.n)}"><i>${esc(f.x)}</i><span>${esc(f.l)}</span><small>${mb(f.s)}</small></button>`};
+document.getElementById('gens').innerHTML=btn(D.xlsx).replace('class="dl"','class="gen dl"')+btn(D.admin).replace('class="dl"','class="gen dl"');
+
+const ct=r=>{const a=[['C.C.',r.cc],['Tel.',r.t],['',r.m]].filter(([,v])=>v&&v!=='—').map(([k,v])=>`<span>${k?k+' ':''}${esc(v)}</span>`);return a.length?`<div class="ct">${a.join('')}</div>`:''};
+const dash=v=>v==null||v==='—'?'<span class="mute">—</span>':esc(v);
+const row=r=>{
+ const sin=isSin(r),dif=r.sv!=null?r.sv-r.adm:null;
+ const p=String(r.p||'');
+ const pc=p.startsWith('PENDIENTE')?`<span class="pend">${esc(p)}</span>`:p==='—'?dash(p):`<span class="pr">${esc(p)}</span>`;
+ const sop=sin?'<span class="tag">Sin carpeta</span>':`<div class="sop"><p>${esc(r.sop)}</p>${r.f.map(btn).join('')}</div>`;
+ const hay=[r.u,r.p,r.sop,r.o,r.cc].join(' ').toLowerCase();
+ return `<tr class="${sin?'sin':'con'}" data-q="${esc(hay)}"><td class="mute">${r.n}</td><td class="u">${esc(r.u)}</td><td class="pp">${pc}${ct(r)}</td><td class="sopc">${sop}</td>`+
+ `<td class="num ${sin?'':'ad'}">${cop(r.adm)}</td><td class="num ad">${r.sv!=null?cop(r.sv):''}</td><td class="num ${dif<0?'neg':''}">${dif==null?'':dif===0?'–':cop(dif)}</td><td class="num"></td><td class="obs">${esc(r.o)}</td></tr>`};
+const cap=(n,t,a)=>{const s=a.filter(r=>r.sv!=null).reduce((x,r)=>x+r.sv-r.adm,0);
+ return `<tr class="cap"><td class="cn">${n}</td><td colspan="3">${t}</td><td class="num">${cop(sum(a,'adm'))}</td><td class="num">${cop(sum(a,'sv'))}</td><td class="num mute">${cop(s)}</td><td class="num">–</td><td></td></tr>`};
+document.querySelector('#tb tbody').innerHTML=
+ cap('01','VIVIENDAS',D.viv)+D.viv.map(row).join('')+cap('02','ÁREAS COMUNES GENERALES',D.com)+D.com.map(row).join('')+
+ `<tr class="tot"><td></td><td colspan="3">TOTAL RECLAMACIONES</td><td class="num">${cop(totA)}</td><td class="num">${cop(totS)}</td><td class="num">${cop(difT)}</td><td class="num">–</td><td></td></tr>`;
+
+const cuadra=Math.round(totA-D.pdf)===0;
+const res=[['Unidades con reclamación (viviendas)',D.viv.length],['Viviendas con carpeta y documentos',D.viv.length-sinN],
+ ['Viviendas sin carpeta (solo soporte de la Administración)',sinN,'h'],['Viviendas con carpeta pero sin valor en el soporte',D.viv.filter(r=>!isSin(r)&&r.sv==null).length],
+ ['Total reclamado según la Administración',cop(totA)],['Total del reporte de la Administración (PDF)',cop(D.pdf)],
+ ['Control: cuadre con el total del PDF',`<span style="color:var(${cuadra?'--ok':'--red'})">${cuadra?'OK':'REVISAR'}</span>`],
+ ['Total según soportes de las carpetas',cop(totS)],['Total revisado Intura','–']];
+document.getElementById('res').insertAdjacentHTML('beforeend',res.map(([a,b,h])=>`<div class="${h||''}"><span>${a}</span><b>${b}</b></div>`).join(''));
+
+let mode='all';
+const q=document.getElementById('q');
+const apply=()=>{const t=q.value.trim().toLowerCase();
+ document.querySelectorAll('#tb tbody tr.con,#tb tbody tr.sin').forEach(tr=>{
+  const okM=mode==='all'||(mode==='sin'?tr.classList.contains('sin'):tr.classList.contains('con'));
+  tr.hidden=!(okM&&(!t||tr.dataset.q.includes(t)))})};
+for(const m of ['all','con','sin'])document.getElementById('f-'+m).addEventListener('click',e=>{mode=m;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));apply()});
+q.addEventListener('input',apply);
+
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3500)};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button.dl');if(!b)return;
+ const f=files[+b.dataset.i];const a=document.createElement('a');
+ a.href=f.p;a.download=f.n;document.body.appendChild(a);a.click();a.remove();say('Descargando: '+f.n)});
+}
+</script>
+</body>
+</html>
