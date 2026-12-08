@@ -409,7 +409,6 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menú</button>
     <nav class="nav" id="nav" aria-label="Secciones de la propuesta">
       <a href="#apartamento">El apartamento</a>
-      <a href="#alcance">Alcance</a>
       <a href="#presupuesto">Presupuesto</a>
       <a href="#condiciones">Condiciones</a>
       <a href="#contacto">Contacto</a>
@@ -432,7 +431,7 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
         <dt>Elaboró</dt><dd>Ing. Cristian David Espinosa Díaz</dd>
       </dl>
       <div class="hero-acts">
-        <a class="btn solid" href="#alcance">Ver la propuesta <span aria-hidden="true">↓</span></a>
+        <a class="btn solid" href="#presupuesto">Ver la propuesta <span aria-hidden="true">↓</span></a>
         <a class="btn ghost" href="docs/Cotizacion_Intura_Apto_806_T1_Cormoran.pdf" download>Descargar PDF <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M2.5 14h11"/></svg></a>
       </div>
     </div>
@@ -452,8 +451,8 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
   <section class="sec" id="apartamento">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><p class="eyebrow">01 · El apartamento</p><h2>Cómo está hoy</h2></div>
-        <p>Registro fotográfico de la visita técnica del 2 de diciembre de 2026, en la que se tomaron las medidas de cada espacio. Toque una foto para verla completa y conocer los trabajos previstos en ese espacio.</p>
+        <div><p class="eyebrow">01 · El apartamento</p><h2>Cómo lo entregó la constructora</h2></div>
+        <p>Estado del apartamento tal como lo entregó la constructora, registrado en la visita técnica del 2 de diciembre de 2026. Toque una foto para verla completa.</p>
       </div>
       <div class="intro rv">
         <p class="q">Entregado por la constructora con acabados completos, los propietarios quieren adecuarlo a su forma de vivir antes de habitarlo.</p>
@@ -466,21 +465,10 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
     </div>
   </section>
 
-  <section class="sec" id="alcance" style="background:var(--paper)">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div><p class="eyebrow">02 · Alcance</p><h2>Lo que incluye la propuesta</h2></div>
-        <p>Ocho frentes de trabajo agrupados en seis capítulos de presupuesto. Toque cualquiera para ir a sus actividades y valores.</p>
-      </div>
-      <div class="alc rv" id="alc"></div>
-      <p class="incl">Todos los trabajos se entregan a todo costo: suministro de materiales y equipos, mano de obra, transporte, instalación, protecciones, retiro de escombros y aseo final.</p>
-    </div>
-  </section>
-
   <section class="sec" id="presupuesto">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><p class="eyebrow">03 · Presupuesto</p><h2>Presupuesto por capítulos</h2></div>
+        <div><p class="eyebrow">02 · Presupuesto</p><h2>Presupuesto por capítulos</h2></div>
         <p>Cada capítulo muestra su valor con AIU e IVA y, debajo, su costo directo. Al abrirlo verá las actividades con cantidades y valores unitarios a costo directo.</p>
       </div>
       <div class="tools"><span class="eyebrow">Capítulo · peso en el presupuesto · valor</span><button class="lnk" id="toggle-all" type="button">Abrir todos</button></div>
@@ -521,7 +509,7 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
   <section class="sec" id="condiciones" style="background:var(--paper)">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><p class="eyebrow">04 · Condiciones</p><h2>Pagos, tiempos y observaciones</h2></div>
+        <div><p class="eyebrow">03 · Condiciones</p><h2>Pagos, tiempos y observaciones</h2></div>
         <p>Fecha de inicio según se acuerde con los propietarios, con disponibilidad para iniciar de inmediato.</p>
       </div>
       <div class="cond">
@@ -593,7 +581,7 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
 <dialog id="lb" aria-label="Imagen ampliada">
   <div class="lb-img"><img id="lb-i" alt=""></div>
   <div class="lb-bar">
-    <div style="flex:1;min-width:0"><p id="lb-t"></p><div class="lb-obras" id="lb-o"></div></div>
+    <p id="lb-t"></p>
     <button class="lb-btn" id="lb-p" type="button" aria-label="Imagen anterior">←</button>
     <button class="lb-btn" id="lb-n" type="button" aria-label="Imagen siguiente">→</button>
     <button class="lb-btn" id="lb-x" type="button" aria-label="Cerrar">✕</button>
@@ -611,24 +599,24 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
   const get = k => k.split('.').reduce((o, p) => o[p], P);
   document.querySelectorAll('[data-v]').forEach(e => e.textContent = money(get(e.dataset.v)));
 
-  /* galería del estado actual, con los trabajos previstos por espacio */
+  /* galería: estado de entrega de la constructora */
   const IMGS = [
-    {src: 'img/hoy-sala.jpg', t: 'Sala, comedor y cocina', big: 1, o: [['2.01', 'Desmonte de la barra'], ['2.02', 'Prolongación del muro sala-cocina'], ['3.04', 'Centro de entretenimiento con cava'], ['3.01', 'Estación de café'], ['2.07', 'Lavavajillas empotrable'], ['2.04', 'Cierre sobre el mueble alto'], ['4.01', 'Rieles magnéticos'], ['4.03', 'Lámpara colgante del comedor'], ['4.04', 'Luz indirecta bajo el mueble alto']]},
-    {src: 'img/hoy-mirador.jpg', t: 'Mirador', o: [['6.01', 'Malla anticaídas en módulos de aluminio hasta la placa']]},
-    {src: 'img/hoy-ropas.jpg', t: 'Zona de ropas', o: [['3.02', 'Mueble alto de almacenamiento'], ['3.03', 'Puerta de la zona de ropas'], ['2.06', 'Colgadero retráctil sobre la lavadora']]},
-    {src: 'img/hoy-vestier.jpg', t: 'Vestier y baño principal', o: [['3.07', 'Rediseño del vestier en L'], ['3.09', 'Puerta corrediza del baño'], ['3.10', 'Puerta corrediza del vestier'], ['3.08', 'Mueble aéreo con espejo'], ['3.11', 'Corte a escuadra del mesón']]},
-    {src: 'img/hoy-lavamanos.jpg', t: 'Lavamanos y mesón', o: [['2.05', 'Cambio de lavamanos'], ['4.04', 'Luz indirecta en el espejo']]},
-    {src: 'img/hoy-bano.jpg', t: 'Baño', o: [['2.05', 'Cambio de lavamanos'], ['4.04', 'Luz indirecta en el espejo']]},
-    {src: 'img/hoy-alcoba.jpg', t: 'Alcoba', o: []},
-    {src: 'img/hoy-habitacion-esquina.jpg', t: 'Habitación con ventana de esquina', o: []},
-    {src: 'img/hoy-alcoba-balcon.jpg', t: 'Habitación con salida al balcón', o: []},
+    {src: 'img/hoy-sala.jpg', t: 'Sala, comedor y cocina', big: 1},
+    {src: 'img/hoy-mirador.jpg', t: 'Mirador'},
+    {src: 'img/hoy-ropas.jpg', t: 'Zona de ropas'},
+    {src: 'img/hoy-vestier.jpg', t: 'Vestier y baño principal'},
+    {src: 'img/hoy-lavamanos.jpg', t: 'Lavamanos y mesón'},
+    {src: 'img/hoy-bano.jpg', t: 'Baño'},
+    {src: 'img/hoy-alcoba.jpg', t: 'Alcoba'},
+    {src: 'img/hoy-habitacion-esquina.jpg', t: 'Habitación con ventana de esquina'},
+    {src: 'img/hoy-alcoba-balcon.jpg', t: 'Habitación con salida al balcón'},
   ];
-  $('#gal').innerHTML = IMGS.map((im, i) => `<button class="shot${im.big ? ' big' : ''}" type="button" data-i="${i}" aria-label="Ampliar: ${esc(im.t)}"><img src="${im.src}" alt="Estado actual: ${esc(im.t)}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">${im.o.length ? `<span class="cnt">${im.o.length} ${im.o.length === 1 ? 'trabajo' : 'trabajos'}</span>` : ''}<figcaption>${esc(im.t)}<i>Hoy</i></figcaption></button>`).join('');
+  $('#gal').innerHTML = IMGS.map((im, i) => `<button class="shot${im.big ? ' big' : ''}" type="button" data-i="${i}" aria-label="Ampliar: ${esc(im.t)}"><img src="${im.src}" alt="Estado de entrega: ${esc(im.t)}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"><figcaption>${esc(im.t)}<i>Entrega</i></figcaption></button>`).join('');
 
   const lb = $('#lb'); let pos = 0;
   const show = n => { pos = (n + IMGS.length) % IMGS.length; const im = IMGS[pos]; $('#lb-i').src = im.src; $('#lb-i').alt = im.t;
-    $('#lb-t').innerHTML = `<small>Estado actual · ${pos + 1} de ${IMGS.length}</small>${esc(im.t)}`;
-    $('#lb-o').innerHTML = im.o.map(([n, t]) => `<span><b>${n}</b>${esc(t)}</span>`).join(''); };
+    $('#lb-t').innerHTML = `<small>Estado de entrega · ${pos + 1} de ${IMGS.length}</small>${esc(im.t)}`;
+ };
   document.addEventListener('click', e => { const b = e.target.closest('.shot'); if (!b) return; show(+b.dataset.i); lb.showModal(); });
   $('#lb-p').onclick = () => show(pos - 1); $('#lb-n').onclick = () => show(pos + 1); $('#lb-x').onclick = () => lb.close();
   lb.addEventListener('click', e => { if (e.target.classList.contains('lb-img')) lb.close(); });
@@ -636,19 +624,6 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
   let x0 = null;
   lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
   lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(pos + (dx < 0 ? 1 : -1)); }, {passive: true});
-
-  /* alcance */
-  const ALC = [
-    ['Preliminares y logística', 'Protección por etapas de acabados, ascensor y zonas comunes; trasiego, retiro de escombros y aseo final.', 0],
-    ['Obra civil', 'Desmonte de la barra y prolongación del muro sala-cocina en superboard con refuerzo para TV, pintura y guardaescoba; cierre sobre el mueble alto de cocina.', 1],
-    ['Aparatos y equipos', 'Cambio de lavamanos en los dos baños, colgadero retráctil y lavavajillas empotrable de 60 cm a 120 V con sus redes.', 1],
-    ['Acabados', 'Microcemento o limewash en unos 20 m² (3 paredes a escoger) y retoque de pintura en zonas intervenidas.', 1],
-    ['Carpintería y mesones', 'Estación de café, centros de entretenimiento de sala (con cava) y alcoba, repisas, mueble y puerta de ropas, vestier, mueble con espejo, corte de mesón y 2 puertas corredizas.', 2],
-    ['Iluminación y red eléctrica', '3 rieles magnéticos, lámpara colgante y 10 cilindros con color graduable; luz indirecta LED en cocina y espejos; puntos eléctricos.', 3],
-    ['Domótica y acceso', 'Interruptores inteligentes en 5 sectores con integración al panel y a Alexa, y chapa digital en la puerta principal.', 4],
-    ['Mallas para mascotas', 'Malla anticaídas en el mirador, en módulos de aluminio hasta la placa, y en la ventana de la habitación principal.', 5],
-  ];
-  $('#alc').innerHTML = ALC.map(([t, d, c], i) => `<button type="button" data-cap="${c}"><span class="no">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p><span class="go">Capítulo ${P.caps[c].n} →</span></button>`).join('');
 
   /* capítulos */
   const pct = v => v / P.total * 100, maxp = Math.max(...P.caps.map(c => pct(c.va)));
@@ -677,10 +652,6 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .2s ease}
   const sync = () => tg.textContent = caps.every(d => d.open) ? 'Cerrar todos' : 'Abrir todos';
   caps.forEach(d => d.addEventListener('toggle', sync));
   tg.onclick = () => { const o = !caps.every(d => d.open); caps.forEach(d => d.open = o); sync(); };
-  $('#alc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = caps[+b.dataset.cap];
-    d.open = true; sync(); d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-    d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); });
-
   /* opción de malla y total */
   const pay = $('#pay'), SON = ['cincuenta y ocho millones noventa y dos mil cuatrocientos sesenta y seis', 'cincuenta y siete millones novecientos diecinueve mil ciento once'];
   let op = 0;
