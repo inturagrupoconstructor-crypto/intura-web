@@ -677,7 +677,7 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
           <div class="ctab"><table><tbody id="liq-g"></tbody></table></div></div>
         <div class="rv"><p class="eyebrow" style="color:var(--ink)">Tasación sugerida · Anexo 3</p>
           <div class="ctab"><table><tbody id="liq-t"></tbody></table></div>
-          <p class="note">El deducible es el 3 % del valor de la pérdida, sin ser inferior a 3 SMMLV, según la póliza N.° 21-22-101002469. Los honorarios de Intura los paga la copropiedad con cargo a la indemnización; son netos, y la copropiedad liquida además la retención en la fuente del 11 % sobre el valor bruto. La tasación es una sugerencia técnica; el valor definitivo lo determina la aseguradora en el ajuste del siniestro.</p></div>
+          <p class="note">El deducible es el 3 % del valor de la pérdida, sin ser inferior a 3 SMMLV, según la póliza N.° 21-22-101002469. Los honorarios de Intura son $ 8.000.000 netos y los paga la copropiedad con cargo a la indemnización. Como la copropiedad es agente de retención en la fuente (responsabilidad 07 de su RUT), liquida la retención del 11 % sobre un bruto de $ 8.988.764: $ 8.000.000 para Intura y $ 988.764 para la DIAN. La tasación es una sugerencia técnica; el valor definitivo lo determina la aseguradora en el ajuste del siniestro.</p></div>
       </div>
     </div>
   </section>
@@ -763,7 +763,7 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
   $('#liq-g').innerHTML = row('Suma de los presupuestos (Anexo 1)', '', L.S, 'lq-s') + row('Administración', '15 %', L.A) + row('Imprevistos', '5 %', L.I)
     + row('Utilidad', '5 %', L.U) + row('IVA sobre la utilidad', '19 %', L.IVA) + row('Valor total de la reclamación', '', L.TOTAL, 'lq-t');
   $('#liq-t').innerHTML = row('Valor total de la reclamación', '', L.TOTAL, 'lq-s') + row('(−) Deducible', '3 %', '− ' + L.DED)
-    + row('Subtotal indemnización', '', L.SUB, 'lq-s') + row('(−) Honorarios de Intura (neto)', '', '− ' + L.HON) + row('(−) Retención en la fuente', '11 %', '− ' + L.RET) + row('Valor resultante para la copropiedad', '', L.NETO, 'lq-t');
+    + row('Subtotal indemnización', '', L.SUB, 'lq-s') + row('(−) Honorarios netos de Intura, libres de retenciones e IVA', '', '− ' + L.HON) + row(`(−) Retención en la fuente adicional sobre ${L.HON_B}`, '11 %', '− ' + L.RET) + row('Valor resultante para la copropiedad', '', L.NETO, 'lq-t');
   $('#ev-q').textContent = M.sec06[0];
   $('#ev-tx').innerHTML = M.sec06.slice(1).map(p => `<p>${esc(p)}</p>`).join('');
   $('#n-sin').textContent = M.sin.length;
