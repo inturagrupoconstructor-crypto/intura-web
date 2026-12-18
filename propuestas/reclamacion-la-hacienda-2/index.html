@@ -778,7 +778,7 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
   U.forEach(u => G['u' + u.n] = u.fotos.map(f => ({src: f.src, t: f.desc, k: u.unidad})));
 
   /* casas */
-  const SKIP = new Set(['Unidad', 'Soporte presentado', 'Valor definitivo reclamado']);
+  const SKIP = new Set(['Unidad', 'Soporte presentado', 'Valor del presupuesto (costo directo)']);
   const total = U.reduce((a, u) => a + u.valor, 0), maxv = Math.max(...U.map(u => u.valor));
   const budget = b => `<table>
       <thead><tr><th>Ítem</th><th>Descripción</th><th class="c">Und</th><th class="r">Cant.</th><th class="r">Vr. unitario</th><th class="r">Vr. total</th></tr></thead>
@@ -793,7 +793,7 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
   const fichaHtml = u => {
     const f = Object.entries(u.fields).filter(([k, v]) => !SKIP.has(k) && v && v !== '—');
     return `<div class="doc">
-      <div class="doc-h"><span>Ficha técnica ${esc(u.code)}</span><b>${esc(u.unidad)}</b><em>Valor reclamado ${money(u.valor)}</em></div>
+      <div class="doc-h"><span>Ficha técnica ${esc(u.code)}</span><b>${esc(u.unidad)}</b><em>Presupuesto ${money(u.valor)}</em></div>
       <table class="kv"><tbody>${f.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}<tr><th>Presupuesto</th><td>${esc(u.pcode)} · ${money(u.valor)}</td></tr></tbody></table>
       <div class="blk"><h4>Daños verificados en campo</h4><div class="just">${u.danos.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>
       <div class="blk"><h4>Relación con el sismo y conclusiones</h4><div class="just">${u.rel.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>
@@ -811,7 +811,7 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
   const FI = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="1"/><path d="M5.5 5h5M5.5 8h5M5.5 11h3"/></svg>';
   const PI = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M2 6h12M6 6v8"/></svg>';
   $('#caps').innerHTML = `<div class="ctab"><table>
-    <thead><tr><th>Ficha</th><th>Unidad</th><th>Propietario / responsable</th><th class="r">Valor reclamado</th><th class="c">Ficha técnica</th><th class="c">Presupuesto</th></tr></thead>
+    <thead><tr><th>Ficha</th><th>Unidad</th><th>Propietario / responsable</th><th class="r">Presupuesto</th><th class="c">Ficha técnica</th><th class="c">Presupuesto</th></tr></thead>
     <tbody>${U.map(u => `<tr id="casa-${u.n}" data-k="${esc((u.unidad + ' ' + (u.prop || '')).toLowerCase())}">
       <td class="n">${esc(u.code)}</td><td class="u">${esc(u.unidad)}</td><td class="p">${esc(u.prop || '')}</td><td class="r v">${money(u.valor)}</td>
       <td class="c"><button class="vb" type="button" data-n="${u.n}" data-v="ficha">${FI}Ver ficha</button></td>
