@@ -425,6 +425,18 @@ tr.ch td.i{color:var(--accent);font-weight:500}
 @media(max-width:860px){.hero-brand{display:none}}
 
 /* cuadro de unidades con reclamación */
+.liq{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.liq .ctab{margin-top:12px}
+.liq .ctab table,.liq .ctab tbody{display:table!important;width:100%}.liq .ctab tbody{display:table-row-group!important}
+.liq .ctab tr{display:table-row!important}
+.liq .ctab tr td{display:table-cell!important;padding:11px 16px!important;border-bottom:1px solid var(--line)}
+.liq .ctab tr td::before{content:none!important}
+.liq tr.lq-s td{font-weight:600;background:var(--soft)}
+.liq tr.lq-t td{background:var(--ink);color:#fff;font-weight:600;border-bottom:0}
+.liq tr.lq-t td.r{font-size:17px}
+.liq td.p{color:var(--muted);text-align:right;width:1%;white-space:nowrap}
+.liq td.r{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.liq{grid-template-columns:1fr;gap:32px}.liq .ctab table{font-size:13.5px}.liq .ctab tr td{padding:10px 10px!important}.liq td.p{padding-left:2px!important}}
 .ctab{border:1px solid var(--line);background:var(--paper);margin-top:18px}
 .ctab table{width:100%;border-collapse:collapse;font-size:14.5px}
 .ctab th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:13px 16px;border-bottom:2px solid var(--ink);background:var(--soft)}
@@ -554,6 +566,7 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
       <a href="#evento">El evento</a>
       <a href="#localizacion">Localización</a>
       <a href="#casas">Casa por casa</a>
+      <a href="#liquidacion">Liquidación</a>
       <a href="#conclusiones">Conclusiones</a>
       <a href="#contacto">Contacto</a>
       <a class="m-cta" href="docs/Informe_Reclamacion_La_Hacienda_II.pdf" download>Descargar informe</a>
@@ -587,7 +600,7 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
 
 <div class="figs">
   <div class="wrap">
-    <div class="fig"><span class="k">Valor total reclamado</span><span class="v mono" id="f-total"></span><span class="s">24 viviendas y áreas comunes</span></div>
+    <div class="fig"><span class="k">Valor total reclamado</span><span class="v mono" id="f-total"></span><span class="s">Presupuestos + A.I.U. e IVA</span></div>
     <div class="fig"><span class="k">Deducible</span><span class="v mono" id="f-ded"></span><span class="s">3 % del valor de la pérdida</span></div>
     <div class="fig"><span class="k">Viviendas verificadas</span><span class="v">42</span><span class="s">Inspección del 10 de diciembre</span></div>
     <div class="fig"><span class="k">Unidades con reclamación</span><span class="v" id="f-n"></span><span class="s">Con ficha y presupuesto</span></div>
@@ -653,10 +666,26 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
     </div>
   </section>
 
+  <section class="sec" id="liquidacion">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="eyebrow">04 · Liquidación</p><h2>Presupuesto general y tasación sugerida</h2></div>
+        <p>Los presupuestos individuales están a costo directo. El presupuesto general los suma y aplica la administración, los imprevistos, la utilidad y el IVA sobre la utilidad (Anexos 2 y 3 del informe).</p>
+      </div>
+      <div class="liq">
+        <div class="rv"><p class="eyebrow" style="color:var(--ink)">Presupuesto general · Anexo 2</p>
+          <div class="ctab"><table><tbody id="liq-g"></tbody></table></div></div>
+        <div class="rv"><p class="eyebrow" style="color:var(--ink)">Tasación sugerida · Anexo 3</p>
+          <div class="ctab"><table><tbody id="liq-t"></tbody></table></div>
+          <p class="note">El deducible es el 3 % del valor de la pérdida, sin ser inferior a 3 SMMLV, según la póliza N.° 21-22-101002469. La tasación es una sugerencia técnica; el valor definitivo lo determina la aseguradora en el ajuste del siniestro.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="conclusiones" style="background:var(--paper)">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><p class="eyebrow">04 · Conclusiones</p><h2>Conclusiones y recomendaciones técnicas</h2></div>
+        <div><p class="eyebrow">05 · Conclusiones</p><h2>Conclusiones y recomendaciones técnicas</h2></div>
         <p>Resultado de la inspección técnica y de la evaluación de daños de las viviendas y las áreas comunes del conjunto.</p>
       </div>
       <div class="concl">
@@ -730,6 +759,11 @@ table.kv td{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:60
 
   $('#f-total').textContent = M.total; $('#f-ded').textContent = M.ded;
   $('#f-n').textContent = '24 + áreas comunes';
+  const L = M.liq, row = (a, p, v, c = '') => `<tr class="${c}"><td>${a}</td><td class="p">${p}</td><td class="r">${v}</td></tr>`;
+  $('#liq-g').innerHTML = row('Suma de los presupuestos (Anexo 1)', '', L.S, 'lq-s') + row('Administración', '15 %', L.A) + row('Imprevistos', '5 %', L.I)
+    + row('Utilidad', '5 %', L.U) + row('IVA sobre la utilidad', '19 %', L.IVA) + row('Valor total de la reclamación', '', L.TOTAL, 'lq-t');
+  $('#liq-t').innerHTML = row('Valor total de la reclamación', '', L.TOTAL, 'lq-s') + row('(−) Deducible', '3 %', '− ' + L.DED)
+    + row('Subtotal indemnización', '', L.SUB, 'lq-s') + row('(+) Honorarios de Intura', '', '+ ' + L.HON) + row('Valor resultante para la copropiedad', '', L.NETO, 'lq-t');
   $('#ev-q').textContent = M.sec06[0];
   $('#ev-tx').innerHTML = M.sec06.slice(1).map(p => `<p>${esc(p)}</p>`).join('');
   $('#n-sin').textContent = M.sin.length;
